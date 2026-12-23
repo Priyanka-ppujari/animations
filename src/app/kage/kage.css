@@ -1,0 +1,812 @@
+/* KAGE: ink night, violet, ivory and gold. No red anywhere. */
+
+html:has(.kage-root) {
+  scroll-behavior: smooth;
+  background: #07060c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.kage-root) {
+    scroll-behavior: auto;
+  }
+}
+
+.kage-root {
+  --ink: #07060c;
+  --ink-2: #110e1d;
+  --ivory: #ece8f4;
+  --muted: #a49cba;
+  --violet: #9d84f0;
+  --violet-deep: #5b3f8c;
+  --gold: #c9a35a;
+  --line: rgba(236, 232, 244, 0.14);
+  --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  position: relative;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.kage-root ::selection {
+  background: var(--violet);
+  color: var(--ink);
+}
+
+.kage-root a:focus-visible,
+.kage-root button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+[lang="ja"] {
+  font-family: var(--mincho);
+}
+
+.kage-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 80;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 13px;
+}
+.kage-skip:focus {
+  top: 16px;
+}
+
+/* ---------- Header ---------- */
+.kage-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 0 max(16px, 5vw);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+  border-bottom: 1px solid transparent;
+}
+.kage-header[data-solid="true"] {
+  background: rgba(7, 6, 12, 0.62);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+.kage-logo {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.32em;
+  white-space: nowrap;
+}
+.kage-logo span {
+  margin-left: 4px;
+  color: var(--violet);
+  letter-spacing: 0;
+}
+.kage-header ul,
+.kage-footer ul {
+  display: flex;
+  gap: clamp(12px, 2.6vw, 36px);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kage-header a,
+.kage-footer a {
+  transition: color 0.3s ease;
+}
+.kage-header ul a:hover,
+.kage-footer ul a:hover {
+  color: var(--ivory);
+}
+
+/* ---------- Hero ---------- */
+.kage-hero {
+  position: relative;
+  height: 520vh;
+}
+.kage-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1400px;
+  isolation: isolate;
+}
+.kage-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 48%, rgba(120, 96, 200, 0.22), transparent 70%),
+    radial-gradient(120% 80% at 50% 0%, #1d1739 0%, #0d0b1a 48%, #06050b 100%);
+}
+.kage-moon {
+  position: absolute;
+  top: 9svh;
+  left: 50%;
+  margin-left: calc(min(28vmin, 280px) / -2);
+  width: min(28vmin, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #f4f0ff 0%, #d3c9f3 48%, #a597d8 100%);
+  box-shadow:
+    0 0 60px 10px rgba(190, 172, 255, 0.22),
+    0 0 180px 70px rgba(150, 128, 232, 0.12);
+  opacity: 0.72;
+  will-change: transform;
+}
+.kage-ridge {
+  position: absolute;
+  left: -25vw;
+  width: 150vw;
+  bottom: 0;
+  will-change: transform;
+}
+.kage-ridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kage-ridge--far {
+  height: 46svh;
+  opacity: 0.85;
+}
+.kage-ridge--far path {
+  fill: #151129;
+}
+.kage-ridge--near {
+  height: 30svh;
+}
+.kage-ridge--near path {
+  fill: #0a0814;
+}
+.kage-mist {
+  position: absolute;
+  left: -20vw;
+  width: 140vw;
+  height: 26svh;
+  bottom: 14svh;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(176, 160, 236, 0.16), transparent 70%);
+  filter: blur(10px);
+  animation: kage-mist 26s ease-in-out infinite alternate;
+}
+@keyframes kage-mist {
+  from {
+    transform: translateX(-4vw);
+  }
+  to {
+    transform: translateX(4vw);
+  }
+}
+.kage-sweep {
+  position: absolute;
+  left: 50%;
+  top: 18svh;
+  width: 70vmin;
+  height: 70vmin;
+  margin-left: -35vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 170, 255, 0.22), transparent 65%);
+  filter: blur(6px);
+  will-change: transform;
+}
+
+.kage-headline {
+  position: absolute;
+  left: 5vw;
+  width: 90vw;
+  top: 7svh;
+  margin: 0;
+  z-index: 2;
+  will-change: transform, opacity, filter;
+}
+.kage-headline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.kage-headline text {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 300;
+  font-size: 236px;
+}
+
+.kage-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 70vw;
+  height: 14svh;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 60% at 50% 70%, rgba(157, 132, 240, 0.28), transparent 70%);
+  z-index: 3;
+}
+.kage-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5svh;
+  height: 88svh;
+  aspect-ratio: 857 / 1080;
+  transform-origin: 50% 100%;
+  z-index: 4;
+  will-change: transform;
+}
+.kage-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+.kage-figure-img {
+  position: absolute;
+  inset: 0;
+}
+.kage-figure-img img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.kage-dusk {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(60% 60% at 50% 50%, transparent 40%, #04030a 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kage-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+.kage-petals span {
+  position: absolute;
+  top: -4svh;
+  border-radius: 80% 0 80% 0;
+  opacity: 0.7;
+  animation-name: kage-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes kage-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--drift), 108svh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.kage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(7, 6, 12, 0.55), transparent 22%, transparent 78%, rgba(7, 6, 12, 0.7)),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(4, 3, 10, 0.75) 100%);
+}
+
+.kage-story {
+  --rise: 0px;
+  position: absolute;
+  top: 50%;
+  z-index: 8;
+  width: min(30rem, 34vw);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform: translate3d(0, calc(-50% + var(--rise)), 0);
+  will-change: opacity, transform, filter;
+}
+.kage-story--left {
+  left: 7vw;
+}
+.kage-story--right {
+  right: 7vw;
+}
+.kage-story-mask {
+  width: clamp(6.5rem, 10vw, 9.5rem);
+  height: auto;
+}
+.kage-kicker {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 14px;
+}
+.kage-story-title {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.kage-story-body {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.7;
+  max-width: 26rem;
+}
+
+.kage-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+}
+.kage-hero-ui {
+  position: absolute;
+  left: max(16px, 5vw);
+  bottom: 7svh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 22rem;
+  pointer-events: auto;
+}
+.kage-tagline {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.kage-tagline span {
+  color: var(--violet);
+}
+.kage-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 232, 244, 0.32);
+  background: rgba(236, 232, 244, 0.06);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+.kage-btn:hover {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
+.kage-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.kage-btn--ghost:hover {
+  background: transparent;
+  border-color: rgba(236, 232, 244, 0.32);
+  color: var(--ivory);
+}
+.kage-scroll-cue {
+  position: absolute;
+  right: max(16px, 5vw);
+  bottom: 7svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kage-scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(var(--ivory), transparent);
+  animation: kage-cue 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes kage-cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Mask track sections ---------- */
+.kage-section {
+  position: relative;
+  z-index: 10;
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+  padding: 18vh max(16px, 6vw);
+}
+.kage-section--tall {
+  min-height: 130vh;
+}
+.kage-section--right {
+  justify-content: flex-end;
+}
+.kage-spacer {
+  height: 30vh;
+}
+.kage-copy {
+  width: min(34rem, 44vw);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.kage-copy .kage-kicker {
+  margin-bottom: 0;
+}
+.kage-h2 {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  margin-bottom: 8px;
+}
+.kage-h2--center {
+  text-align: center;
+}
+.kage-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.kage-stats dt {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  color: var(--ivory);
+}
+.kage-stats dd {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.kage-steps {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+.kage-steps li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.kage-steps li > span {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  padding-top: 4px;
+}
+.kage-steps h3 {
+  color: var(--ivory);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.kage-steps p {
+  font-size: 15px;
+}
+.kage-collection {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.kage-collection button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4.25rem 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 6px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.35s ease;
+  border-radius: 6px;
+}
+.kage-collection li:last-child button {
+  border-bottom: 1px solid var(--line);
+}
+.kage-collection button:hover {
+  background: rgba(157, 132, 240, 0.07);
+}
+.kage-collection-art {
+  width: 100%;
+  height: auto;
+}
+.kage-collection-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kage-collection-name {
+  color: var(--ivory);
+  font-size: 17px;
+}
+.kage-collection-name span {
+  color: var(--violet);
+  margin-left: 6px;
+}
+.kage-collection-line {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.kage-collection-arrow {
+  color: var(--violet);
+  transition: transform 0.3s ease;
+}
+.kage-collection button:hover .kage-collection-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Discover ---------- */
+.kage-discover {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16vh max(16px, 6vw);
+  background: radial-gradient(60% 50% at 50% 55%, rgba(110, 86, 190, 0.18), transparent 70%);
+}
+.kage-discover-lede {
+  color: var(--muted);
+  max-width: 28rem;
+  line-height: 1.7;
+}
+.kage-moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 36px 0 44px;
+}
+.kage-mood {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.kage-mood:hover {
+  color: var(--ivory);
+  border-color: rgba(236, 232, 244, 0.4);
+}
+.kage-mood[aria-pressed="true"] {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
+.kage-reveal {
+  width: min(44rem, 100%);
+  min-height: 18rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kage-reveal-card {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 36px;
+  align-items: center;
+  text-align: left;
+  animation: kage-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kage-reveal-art {
+  width: 100%;
+  height: auto;
+}
+.kage-reveal-text h3 {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 300;
+  font-size: 2rem;
+  color: var(--ivory);
+}
+.kage-reveal-text h3 span {
+  color: var(--violet);
+  font-size: 1.4rem;
+  margin-left: 8px;
+}
+.kage-reveal-text > p:not(.kage-kicker) {
+  color: var(--muted);
+  margin: 10px 0 22px;
+  line-height: 1.7;
+}
+.kage-reveal-text .kage-kicker {
+  margin-bottom: 6px;
+}
+.kage-reveal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.kage-reveal-empty span {
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(157, 132, 240, 0.4);
+}
+@keyframes kage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.kage-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 40px max(16px, 5vw);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .kage-header {
+    height: 60px;
+  }
+  .kage-header ul {
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .kage-logo {
+    font-size: 13px;
+    letter-spacing: 0.22em;
+  }
+  .kage-hero {
+    height: 440vh;
+  }
+  .kage-headline {
+    top: 11svh;
+  }
+  .kage-figure {
+    height: 70svh;
+    bottom: 3svh;
+  }
+  .kage-moon {
+    top: 12svh;
+  }
+  .kage-story {
+    top: auto;
+    bottom: 3svh;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(9, 7, 18, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    transform: translate3d(0, var(--rise), 0);
+  }
+  .kage-story-mask {
+    width: 4.5rem;
+    flex: none;
+  }
+  .kage-story-title {
+    font-size: 1.15rem;
+  }
+  .kage-story-body {
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .kage-hero-ui {
+    bottom: 5svh;
+    right: 16px;
+    max-width: none;
+  }
+  .kage-scroll-cue {
+    display: none;
+  }
+  .kage-section,
+  .kage-section--right {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 46vh 16px 12vh;
+  }
+  .kage-copy {
+    width: 100%;
+    padding: 24px 20px;
+    border-radius: 20px;
+    background: rgba(9, 7, 18, 0.74);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+  }
+  .kage-stats {
+    grid-template-columns: 1fr;
+  }
+  .kage-reveal-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 20px;
+  }
+  .kage-reveal-art {
+    width: 9rem;
+  }
+  .kage-reveal-text .flex {
+    justify-content: center;
+  }
+  .kage-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kage-petals,
+  .kage-scroll-cue i,
+  .kage-mist {
+    animation: none !important;
+  }
+  .kage-petals {
+    display: none;
+  }
+}
