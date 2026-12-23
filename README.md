@@ -1,8 +1,8 @@
 ﻿# animations
 
-A Next.js project with two sites: the StrideLab shoe store (`/`) and KAGE, a Japanese mask showcase (`/kage`).
+A Next.js project with two sites: the SOLEVERSE shoe store (`/`) and KAGE, a Japanese mask showcase (`/kage`).
 
-## StrideLab
+## SOLEVERSE
 
 A shoe brand storefront built with Next.js 16, React Three Fiber and SQLite.
 
